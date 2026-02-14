@@ -34,9 +34,7 @@ export function calculateWinner(squares) {
   return null;
 }
 
-export function Board({ gameHistory, setGameHistory }) {
-  const [currentPlayer, setCurrentPlayer] = useState("X");
-  const squares = gameHistory[gameHistory.length - 1];
+export function Board({ squares, currentPlayer, handlePlay }) {
   const winner = calculateWinner(squares);
   const status = winner ? `Winner: ${winner}` : `Next player: ${currentPlayer}`;
 
@@ -46,8 +44,7 @@ export function Board({ gameHistory, setGameHistory }) {
     }
     const nextSquares = squares.slice();
     nextSquares[i] = currentPlayer;
-    setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
-    setGameHistory([...gameHistory, nextSquares]);
+    handlePlay(nextSquares);
   }
 
   return (
@@ -68,20 +65,28 @@ export function Board({ gameHistory, setGameHistory }) {
         <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
         <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
       </div>
-      {gameHistory.map((history, index) => {
-        return <div key={index}>{JSON.stringify(history)}</div>;
-      })}
     </>
   );
 }
 
 export default function Game() {
   const [gameHistory, setGameHistory] = useState([Array(9).fill(null)]);
+  const [currentPlayer, setCurrentPlayer] = useState("X");
+  const squares = gameHistory[gameHistory.length - 1];
+
+  function handlePlay(nextSquares) {
+    setGameHistory([...gameHistory, nextSquares]);
+    setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
+  }
 
   return (
     <div className="game">
       <div className="game-board">
-        <Board gameHistory={gameHistory} setGameHistory={setGameHistory} />
+        <Board
+          squares={squares}
+          currentPlayer={currentPlayer}
+          handlePlay={handlePlay}
+        />
       </div>
       <div className="game-info">
         <ol>{/* TODO */}</ol>
