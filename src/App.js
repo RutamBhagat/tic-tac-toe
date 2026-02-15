@@ -72,12 +72,28 @@ export function Board({ squares, currentPlayer, handlePlay }) {
 export default function Game() {
   const [gameHistory, setGameHistory] = useState([Array(9).fill(null)]);
   const [currentPlayer, setCurrentPlayer] = useState("X");
-  const squares = gameHistory[gameHistory.length - 1];
+  const [squares, setSquares] = useState(gameHistory[0]);
 
   function handlePlay(nextSquares) {
     setGameHistory([...gameHistory, nextSquares]);
+    setSquares(nextSquares);
     setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
   }
+
+  function jumpTo(index) {
+    setSquares(gameHistory[index]);
+  }
+
+  const moves = gameHistory.map((history, index) => {
+    const description = index ? `Go to move #${index}` : "Go to game start";
+    return (
+      <li>
+        <button key={index} onClick={() => jumpTo(index)}>
+          {description}
+        </button>
+      </li>
+    );
+  });
 
   return (
     <div className="game">
@@ -89,7 +105,7 @@ export default function Game() {
         />
       </div>
       <div className="game-info">
-        <ol>{/* TODO */}</ol>
+        <ol>{moves}</ol>
       </div>
     </div>
   );
