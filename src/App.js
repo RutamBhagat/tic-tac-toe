@@ -72,16 +72,16 @@ export function Board({ squares, currentPlayer, handlePlay }) {
 export default function Game() {
   const [gameHistory, setGameHistory] = useState([Array(9).fill(null)]);
   const [currentPlayer, setCurrentPlayer] = useState("X");
-  const [squares, setSquares] = useState(gameHistory[0]);
+  const [currentMove, setCurrentMove] = useState(0);
 
   function handlePlay(nextSquares) {
     setGameHistory([...gameHistory, nextSquares]);
-    setSquares(nextSquares);
+    setCurrentMove(currentMove + 1);
     setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
   }
 
   function jumpTo(index) {
-    setSquares(gameHistory[index]);
+    setCurrentMove(index);
   }
 
   const moves = gameHistory.map((history, index) => {
@@ -99,7 +99,7 @@ export default function Game() {
     <div className="game">
       <div className="game-board">
         <Board
-          squares={squares}
+          squares={gameHistory[currentMove]}
           currentPlayer={currentPlayer}
           handlePlay={handlePlay}
         />
