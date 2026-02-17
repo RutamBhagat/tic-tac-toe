@@ -34,16 +34,18 @@ export function calculateWinner(squares) {
   return null;
 }
 
-export function Board({ squares, currentPlayer, handlePlay }) {
+export function Board({ squares, handlePlay, currentMove }) {
   const winner = calculateWinner(squares);
-  const status = winner ? `Winner: ${winner}` : `Next player: ${currentPlayer}`;
+  const status = winner
+    ? `Winner: ${winner}`
+    : `Next player: ${currentMove % 2 === 0 ? "X" : "O"}`;
 
   function handleClick(i) {
     if (squares[i] || winner) {
       return;
     }
     const nextSquares = squares.slice();
-    nextSquares[i] = currentPlayer;
+    nextSquares[i] = currentMove % 2 === 0 ? "X" : "O";
     handlePlay(nextSquares);
   }
 
@@ -71,13 +73,11 @@ export function Board({ squares, currentPlayer, handlePlay }) {
 
 export default function Game() {
   const [gameHistory, setGameHistory] = useState([Array(9).fill(null)]);
-  const [currentPlayer, setCurrentPlayer] = useState("X");
   const [currentMove, setCurrentMove] = useState(0);
 
   function handlePlay(nextSquares) {
     setGameHistory([...gameHistory, nextSquares]);
     setCurrentMove(currentMove + 1);
-    setCurrentPlayer(currentPlayer === "X" ? "O" : "X");
   }
 
   function jumpTo(index) {
@@ -100,8 +100,8 @@ export default function Game() {
       <div className="game-board">
         <Board
           squares={gameHistory[currentMove]}
-          currentPlayer={currentPlayer}
           handlePlay={handlePlay}
+          currentMove={currentMove}
         />
       </div>
       <div className="game-info">
