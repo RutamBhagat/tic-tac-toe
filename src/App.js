@@ -76,7 +76,7 @@ export default function Game() {
   const [currentMove, setCurrentMove] = useState(0);
 
   function handlePlay(nextSquares) {
-    setGameHistory([...gameHistory, nextSquares]);
+    setGameHistory((prev) => [...prev.slice(0, currentMove + 1), nextSquares]);
     setCurrentMove(currentMove + 1);
   }
 
